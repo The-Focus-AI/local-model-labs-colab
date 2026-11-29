@@ -1,0 +1,1 @@
+{"name": "l4-cu13-dspark2-q8kv", "time": "2026-11-28T15:48:21", "ttft_short_ms": 228.7, "c1_decode": 34.73, "c1_all": [38.39, 35.6, 32.17, 33.87, 41.16, 32.59], "prefill_4096": 915.5, "prefill_4096_tokens": 3302, "prefill_16384": 872.9, "prefill_16384_tokens": 12900, "ok": true, "mem_peak_gib": 19.49, "flags": []}

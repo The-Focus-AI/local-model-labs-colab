@@ -1,0 +1,196 @@
+{
+  "llama_cpp_release_url": "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/app-b12649-mix-c7059d6-linux-x64-cuda13-portable.tar.gz",
+  "presets": {
+    "inkling-2-mini-l4": {
+      "description": "Inkling 2 Mini UD-Q4_K_XL + vision on L4 24GB (hill-climbed: 39.2 tok/s, 893 tok/s 16K prefill, 18.6 GiB, 32K F16 KV)",
+      "engine": "llama-cpp",
+      "gpu": "L4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+        "mmproj-F16.gguf"
+      ],
+      "model_file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "mmproj_file": "mmproj-F16.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--ctx-size", "32768",
+        "--cache-type-k", "f16",
+        "--cache-type-v", "f16",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 18,
+      "vram_gb": 19,
+      "ram_gb": 8,
+      "est_cu_per_hr": 2.33
+    },
+    "inkling-2-mini-l4-coding": {
+      "description": "Inkling 2 Mini UD-Q4_K_XL text-only 64K coding-agent preset on L4 24GB (39.2 tok/s, 6.6s load, 18.9 GiB, 64K F16 KV)",
+      "engine": "llama-cpp",
+      "gpu": "L4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q4_K_XL.gguf"
+      ],
+      "model_file": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--ctx-size", "65536",
+        "--cache-type-k", "f16",
+        "--cache-type-v", "f16",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 18,
+      "vram_gb": 19,
+      "ram_gb": 8,
+      "est_cu_per_hr": 2.33
+    },
+    "inkling-2-mini-t4": {
+      "description": "Inkling 2 Mini UD-Q2_K_XL on T4 16GB (cheapest / free-tier friendly, fits 100% on GPU)",
+      "engine": "llama-cpp",
+      "gpu": "T4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q2_K_XL.gguf"
+      ],
+      "model_file": "Inkling-2-Mini-UD-Q2_K_XL.gguf",
+      "extra_args": [
+        "--jinja",
+        "--n-gpu-layers", "99",
+        "--ctx-size", "16384",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 10,
+      "vram_gb": 11,
+      "ram_gb": 6,
+      "est_cu_per_hr": 1.15
+    },
+    "inkling-2-mini-g4": {
+      "description": "Inkling 2 Mini UD-Q8_K_XL (lossless) + vision + DSpark on G4 96GB Blackwell (125+ tok/s, long context)",
+      "engine": "llama-cpp",
+      "gpu": "G4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/Inkling-2-Mini-GGUF",
+      "files": [
+        "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+        "mmproj-F16.gguf",
+        "dspark-Inkling-2-Mini-Q8_0.gguf"
+      ],
+      "model_file": "Inkling-2-Mini-UD-Q8_K_XL.gguf",
+      "mmproj_file": "mmproj-F16.gguf",
+      "draft_file": "dspark-Inkling-2-Mini-Q8_0.gguf",
+      "extra_args": [
+        "--jinja",
+        "--spec-type", "draft-dspark",
+        "--spec-draft-n-max", "2",
+        "--n-gpu-layers", "99",
+        "--n-gpu-layers-draft", "99",
+        "--ctx-size", "131072",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 24,
+      "vram_gb": 32,
+      "ram_gb": 16,
+      "est_cu_per_hr": 10.05
+    },
+    "inkling-2-mini-vllm": {
+      "description": "Inkling 2 Mini native NVFP4/MXFP8 via vLLM nightly on G4 96GB or H100 80GB (high throughput + tool calling)",
+      "engine": "vllm",
+      "gpu": "G4",
+      "high_mem": false,
+      "port": 8000,
+      "hf_repo": "thinkingmachines/Inkling-2-Mini",
+      "extra_args": [
+        "--tensor-parallel-size", "1",
+        "--max-model-len", "131072",
+        "--reasoning-parser", "inkling",
+        "--enable-auto-tool-choice",
+        "--tool-call-parser", "inkling",
+        "--speculative-config", "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}"
+      ],
+      "disk_gb": 22,
+      "vram_gb": 48,
+      "ram_gb": 32,
+      "est_cu_per_hr": 10.05
+    },
+    "glm-5.3-flash-g4": {
+      "description": "GLM-5.3-Flash (320B/18B active MoE) UD-IQ3_XXS on G4 (96GB VRAM + 176GB RAM via MoE CPU offload)",
+      "engine": "llama-cpp-glm53",
+      "gpu": "G4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/GLM-5.3-Flash-GGUF",
+      "include_glob": "*UD-IQ3_XXS*",
+      "model_file": "UD-IQ3_XXS/GLM-5.3-Flash-UD-IQ3_XXS-00001-of-00004.gguf",
+      "extra_args": [
+        "--n-gpu-layers", "99",
+        "--override-tensor", ".ffn_.*_exps.=CPU",
+        "--ctx-size", "32768",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "0.95",
+        "--jinja",
+        "--chat-template-kwargs", "{\"reasoning_effort\":\"high\",\"clear_thinking\":true}"
+      ],
+      "disk_gb": 122,
+      "vram_gb": 90,
+      "ram_gb": 48,
+      "est_cu_per_hr": 10.05
+    },
+    "glm-5.3-flash-g4-q4": {
+      "description": "GLM-5.3-Flash UD-IQ4_XS (higher quality 4-bit, 157GB) on G4 (96GB VRAM + 176GB RAM via MoE CPU offload)",
+      "engine": "llama-cpp-glm53",
+      "gpu": "G4",
+      "high_mem": false,
+      "port": 8090,
+      "hf_repo": "unsloth/GLM-5.3-Flash-GGUF",
+      "include_glob": "*UD-IQ4_XS*",
+      "model_file": "UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00001-of-00004.gguf",
+      "extra_args": [
+        "--n-gpu-layers", "99",
+        "--override-tensor", ".ffn_.*_exps.=CPU",
+        "--ctx-size", "32768",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "0.95",
+        "--jinja",
+        "--chat-template-kwargs", "{\"reasoning_effort\":\"high\",\"clear_thinking\":true}"
+      ],
+      "disk_gb": 158,
+      "vram_gb": 90,
+      "ram_gb": 80,
+      "est_cu_per_hr": 10.05
+    }
+  }
+}

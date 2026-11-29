@@ -1,0 +1,14 @@
+{
+  "hostname": "704c7659008b",
+  "cpu_count": 12,
+  "cuda_available": true,
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "nvidia_smi": "NVIDIA L4, 580.82.07, 8.9, 23034 MiB, 2040 MHz, 6251 MHz, 72.00 W",
+  "gpu_name": "NVIDIA L4",
+  "sm_arch": "sm89",
+  "vram_gib": 22.03,
+  "measured_bandwidth_gbs": 231.5,
+  "gemm_dtype": "torch.bfloat16",
+  "measured_gemm_tflops": 60.7
+}

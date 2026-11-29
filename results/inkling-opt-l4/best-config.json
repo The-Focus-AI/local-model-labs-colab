@@ -1,0 +1,31 @@
+{
+  "name": "cand-nodspark-f16kv-ub2048",
+  "time": "2026-11-28T21:20:04",
+  "ttft_short_ms": 204.4,
+  "c1_decode": 39.28,
+  "c1_all": [
+    39.34,
+    39.02,
+    39.0,
+    39.21,
+    39.35,
+    39.34
+  ],
+  "prefill_4096": 838.6,
+  "prefill_4096_tokens": 3302,
+  "prefill_16384": 778.6,
+  "prefill_16384_tokens": 12900,
+  "ok": true,
+  "mem_peak_gib": 20.22,
+  "flags": [],
+  "startup_s_measured": 8.09,
+  "params": {
+    "ctx": 32768,
+    "kv_type": "f16",
+    "dspark_n": 0,
+    "use_mmproj": true,
+    "flash_attn": true,
+    "batch": 4096,
+    "ubatch": 2048
+  }
+}

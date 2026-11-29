@@ -1,0 +1,21 @@
+{
+  "name": "l4-cu13-dspark2-q8kv",
+  "base_url": "http://127.0.0.1:8090",
+  "model": "inkling-2-mini-l4",
+  "concurrency": 4,
+  "prefill_lengths": [
+    4096,
+    16384
+  ],
+  "temperature": 1.0,
+  "require_ac": false,
+  "memory": {
+    "cap_gib": 22.0,
+    "probe": [
+      "bash",
+      "-c",
+      "nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -n1 | awk '{printf \"%.0f\\n\", $1*1048576}'"
+    ],
+    "interval_s": 2
+  }
+}

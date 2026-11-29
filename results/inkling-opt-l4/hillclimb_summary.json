@@ -1,0 +1,356 @@
+[
+  {
+    "name": "ctl-base-1",
+    "time": "2026-11-28T21:05:10",
+    "ttft_short_ms": 228.2,
+    "c1_decode": 34.89,
+    "c1_all": [
+      42.33,
+      36.13,
+      34.78,
+      34.81,
+      34.97,
+      32.56
+    ],
+    "prefill_4096": 905.0,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 863.9,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 19.44,
+    "flags": [],
+    "startup_s_measured": 9.44,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": false
+    }
+  },
+  {
+    "name": "cand-fa-ub2048",
+    "ok": false,
+    "error": "llama-server exited early for cand-fa-ub2048:\n0.00.155.229 I srv  llama_server: initializing ...\n0.00.155.257 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.157.242 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.159.691 I srv    load_model: loading model '/content/models/inkling-2-mini-l4/Inkling-2-Mini-UD-Q4_K_XL.gguf'\n0.02.034.286 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.07.489.576 I cmn          init: llama threadpool init, n_threads = 6\n0.07.681.262 I common_speculative_init_result: loading draft model '/content/models/inkling-2-mini-l4/dspark-Inkling-2-Mini-Q8_0.gguf'\n0.08.245.386 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3151.45 MiB on device 0: cudaMalloc failed: out of memory\n0.08.245.403 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 3304538112\n0.08.245.404 E graph_reserve: failed to allocate compute buffers\n0.08.246.353 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers\n0.08.246.363 E common_speculative_init_result: failed to create MTP context\n0.08.246.372 E srv    load_model: failed to create MTP context\n0.08.246.402 I srv    operator(): operator(): cleaning up before exit...\n0.08.247.000 E srv  server_run_i: exiting due to model loading error\n",
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": true,
+      "batch": 4096,
+      "ubatch": 2048
+    }
+  },
+  {
+    "name": "ctl-base-2",
+    "time": "2026-11-28T21:07:17",
+    "ttft_short_ms": 227.4,
+    "c1_decode": 35.2,
+    "c1_all": [
+      38.9,
+      36.3,
+      32.9,
+      34.11,
+      39.71,
+      32.3
+    ],
+    "prefill_4096": 907.0,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 867.2,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 19.44,
+    "flags": [],
+    "startup_s_measured": 9.19,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": false
+    }
+  },
+  {
+    "name": "cand-f16kv",
+    "ok": false,
+    "error": "llama-server exited early for cand-f16kv:\n0.00.161.805 I srv  llama_server: initializing ...\n0.00.161.833 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.163.755 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n0.00.166.075 I srv    load_model: loading model '/content/models/inkling-2-mini-l4/Inkling-2-Mini-UD-Q4_K_XL.gguf'\n0.02.030.056 W common_fit_params: failed to fit params to free device memory: n_gpu_layers already set by user to 99, abort\n0.07.498.110 I cmn          init: llama threadpool init, n_threads = 6\n0.07.692.658 I common_speculative_init_result: loading draft model '/content/models/inkling-2-mini-l4/dspark-Inkling-2-Mini-Q8_0.gguf'\n0.08.272.241 E ggml_backend_cuda_buffer_type_alloc_buffer: allocating 3151.45 MiB on device 0: cudaMalloc failed: out of memory\n0.08.272.257 E ggml_gallocr_reserve_n_impl: failed to allocate CUDA0 buffer of size 3304538112\n0.08.272.257 E graph_reserve: failed to allocate compute buffers\n0.08.273.184 E llama_init_from_model: failed to initialize the context: failed to allocate compute pp buffers\n0.08.273.194 E common_speculative_init_result: failed to create MTP context\n0.08.273.201 E srv    load_model: failed to create MTP context\n0.08.273.226 I srv    operator(): operator(): cleaning up before exit...\n0.08.273.831 E srv  server_run_i: exiting due to model loading error\n",
+    "params": {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": true,
+      "batch": 4096,
+      "ubatch": 2048
+    }
+  },
+  {
+    "name": "cand-fa-only",
+    "time": "2026-11-28T21:10:11",
+    "ttft_short_ms": 228.9,
+    "c1_decode": 36.29,
+    "c1_all": [
+      42.95,
+      38.32,
+      34.26,
+      34.12,
+      44.37,
+      31.8
+    ],
+    "prefill_4096": 911.7,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 872.0,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 19.47,
+    "flags": [],
+    "startup_s_measured": 9.4,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": true
+    }
+  },
+  {
+    "name": "cand-ub1024",
+    "time": "2026-11-28T21:12:06",
+    "ttft_short_ms": 233.4,
+    "c1_decode": 35.54,
+    "c1_all": [
+      36.97,
+      36.16,
+      33.12,
+      34.92,
+      43.8,
+      31.85
+    ],
+    "prefill_4096": 900.8,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 848.1,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 20.75,
+    "flags": [],
+    "startup_s_measured": 9.28,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": true,
+      "batch": 2048,
+      "ubatch": 1024
+    }
+  },
+  {
+    "name": "cand-f16kv-clean",
+    "time": "2026-11-28T21:14:04",
+    "ttft_short_ms": 223.2,
+    "c1_decode": 37.97,
+    "c1_all": [
+      45.8,
+      39.95,
+      32.77,
+      36.79,
+      39.14,
+      32.92
+    ],
+    "prefill_4096": 900.6,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 876.9,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 20.04,
+    "flags": [],
+    "startup_s_measured": 9.26,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": false
+    }
+  },
+  {
+    "name": "cand-dspark-off",
+    "time": "2026-11-28T21:15:57",
+    "ttft_short_ms": 210.4,
+    "c1_decode": 38.97,
+    "c1_all": [
+      38.95,
+      38.58,
+      38.74,
+      38.99,
+      39.06,
+      39.09
+    ],
+    "prefill_4096": 923.7,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 881.7,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 17.99,
+    "flags": [],
+    "startup_s_measured": 8.13,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 0,
+      "use_mmproj": true,
+      "flash_attn": false
+    }
+  },
+  {
+    "name": "cand-nodspark-f16kv",
+    "time": "2026-11-28T21:18:16",
+    "ttft_short_ms": 201.1,
+    "c1_decode": 39.24,
+    "c1_all": [
+      39.35,
+      38.9,
+      38.97,
+      39.19,
+      39.3,
+      39.41
+    ],
+    "prefill_4096": 913.8,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 893.2,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 18.57,
+    "flags": [],
+    "startup_s_measured": 8.11,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "dspark_n": 0,
+      "use_mmproj": true,
+      "flash_attn": true
+    }
+  },
+  {
+    "name": "cand-nodspark-f16kv-ub2048",
+    "time": "2026-11-28T21:20:04",
+    "ttft_short_ms": 204.4,
+    "c1_decode": 39.28,
+    "c1_all": [
+      39.34,
+      39.02,
+      39.0,
+      39.21,
+      39.35,
+      39.34
+    ],
+    "prefill_4096": 838.6,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 778.6,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 20.22,
+    "flags": [],
+    "startup_s_measured": 8.09,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "dspark_n": 0,
+      "use_mmproj": true,
+      "flash_attn": true,
+      "batch": 4096,
+      "ubatch": 2048
+    }
+  },
+  {
+    "name": "cand-coding-64k-f16",
+    "time": "2026-11-28T21:21:54",
+    "ttft_short_ms": 203.8,
+    "c1_decode": 39.15,
+    "c1_all": [
+      39.28,
+      38.88,
+      38.9,
+      39.12,
+      39.18,
+      39.25
+    ],
+    "prefill_4096": 911.2,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 890.5,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 18.9,
+    "flags": [],
+    "startup_s_measured": 6.58,
+    "params": {
+      "ctx": 65536,
+      "kv_type": "f16",
+      "dspark_n": 0,
+      "use_mmproj": false,
+      "flash_attn": true
+    }
+  },
+  {
+    "name": "ctl-base-3",
+    "time": "2026-11-28T21:23:43",
+    "ttft_short_ms": 229.1,
+    "c1_decode": 35.46,
+    "c1_all": [
+      39.41,
+      33.93,
+      32.17,
+      36.99,
+      41.11,
+      31.79
+    ],
+    "prefill_4096": 909.1,
+    "prefill_4096_tokens": 3302,
+    "prefill_16384": 869.1,
+    "prefill_16384_tokens": 12900,
+    "ok": true,
+    "mem_peak_gib": 19.47,
+    "flags": [],
+    "startup_s_measured": 9.31,
+    "params": {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "dspark_n": 2,
+      "use_mmproj": true,
+      "flash_attn": false
+    }
+  },
+  {
+    "name": "cand-nodspark-f16kv-ub2048-needle32k",
+    "time": "2026-11-28T21:25:41",
+    "ttft_short_ms": 203.8,
+    "c1_decode": 39.0,
+    "c1_all": [
+      39.3,
+      39.0,
+      39.0
+    ],
+    "prefill_4096": 835.0,
+    "prefill_4096_tokens": 3302,
+    "long": {
+      "prompt_tokens": 25654,
+      "ttft_s": 34.4,
+      "prefill": 746.6,
+      "decode": 34.67,
+      "retrieval": "3/3"
+    },
+    "ok": true,
+    "mem_peak_gib": 20.24,
+    "flags": [],
+    "params": {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "dspark_n": 0,
+      "use_mmproj": true,
+      "flash_attn": true,
+      "batch": 4096,
+      "ubatch": 2048
+    }
+  }
+]
