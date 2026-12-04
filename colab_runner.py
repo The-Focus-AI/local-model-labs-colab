@@ -166,7 +166,11 @@ def build_remote_bootstrap_python(
                     dest = pathlib.Path({local_model_dir!r}) / fname
                     if dest.exists():
                         continue
-                    sh(f"hf download {shlex.quote(hf_repo)} {{shlex.quote(fname)}} --local-dir {shlex.quote(local_model_dir)}")
+                    sh(
+                        f"HF_XET_CACHE=/tmp/hf_xet hf download {shlex.quote(hf_repo)} {{shlex.quote(fname)}} "
+                        f"--local-dir {shlex.quote(local_model_dir)} && "
+                        f"rm -rf /tmp/hf_xet {shlex.quote(local_model_dir)}/.cache"
+                    )
 
             # 3. Stop prior server gracefully, then launch llama-server
             subprocess.run("pkill -TERM -x llama-server || true", shell=True)
@@ -187,7 +191,7 @@ def build_remote_bootstrap_python(
                 )
             print(f"Started llama-server PID={{proc.pid}}, waiting for /health on :{port}...", flush=True)
 
-            deadline = time.time() + 300
+            deadline = time.time() + {int(preset.get("startup_timeout_s", 300))}
             while time.time() < deadline:
                 if proc.poll() is not None:
                     print("Server exited prematurely! Tail of log:", flush=True)
@@ -724,14 +728,25 @@ def cmd_prompt(args: argparse.Namespace, cfg: dict) -> int:
         "temperature": args.temperature,
     }
     remote_code = textwrap.dedent(f"""\
-        import json, urllib.request
-        req = urllib.request.Request(
-            "http://127.0.0.1:{port}/v1/chat/completions",
-            data={json.dumps(payload).encode()!r},
-            headers={{"Content-Type": "application/json"}},
-        )
-        with urllib.request.urlopen(req, timeout=300) as resp:
-            data = json.loads(resp.read().decode())
+        import json, sys, threading, urllib.request
+
+        done = threading.Event()
+        def heartbeat():
+            while not done.wait(15.0):
+                print(".", end="", file=sys.stderr, flush=True)
+        threading.Thread(target=heartbeat, daemon=True).start()
+
+        try:
+            req = urllib.request.Request(
+                "http://127.0.0.1:{port}/v1/chat/completions",
+                data={json.dumps(payload).encode()!r},
+                headers={{"Content-Type": "application/json"}},
+            )
+            with urllib.request.urlopen(req, timeout=900) as resp:
+                data = json.loads(resp.read().decode())
+        finally:
+            done.set()
+            print("", file=sys.stderr, flush=True)
         msg = data["choices"][0]["message"]
         if msg.get("reasoning_content"):
             print("<reasoning>")

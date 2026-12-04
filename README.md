@@ -14,6 +14,10 @@ Hardware probed live (`results/inkling-l4/hw_probe.json`): **NVIDIA L4 (`sm89`)*
 
 Full experiment ledger & negative results: [`results/inkling-opt-l4/PLAN.md`](results/inkling-opt-l4/PLAN.md) · [`results/inkling-opt-l4/ledger.jsonl`](results/inkling-opt-l4/ledger.jsonl) · [`THEORY.md`](THEORY.md).
 
+### Inkling 2 Small (594B / 17B Active MoE) on Colab
+- **`inkling-2-small-g4` (`G4,H100`, 100% in-memory):** Runs `unsloth/Inkling-2-Small-GGUF` `UD-IQ2_XXS` (`177.5 GiB`) + vision projector across `G4` (`96 GiB VRAM + 176 GiB RAM`) or `H100` (`80 GiB VRAM + 167 GiB RAM`) with `--n-gpu-layers 99 --n-cpu-moe 26 --moe-cache-mib auto` and zero SSD paging.
+- **`inkling-2-small-a100-mmap` (`A100` 40GB spillover fallback, measured live):** Runs `UD-IQ1_S` (`160.5 GiB` staged in `7m 44s` at `~370 MB/s`) on standard `A100-SXM4-40GB` (`40 GiB VRAM + 83 GiB RAM + 236 GiB SSD`) via `--load-mode mmap --no-repack --n-cpu-moe 43 --moe-cache-mib 4096` (`32.9 GiB` VRAM, `3.3 GiB` heap RSS, `79 GiB` page cache, `0.71 tok/s` sustained / `1.26 tok/s` peak decode).
+
 ## Quick Start (On Your Machine)
 
 ### 1. Install Colab CLI & SSH key
@@ -62,10 +66,11 @@ chmod +x inkling_oneshot.py
 4. **Use `colab ssh` for long benchmarks & automation** → Jupyter kernel WebSockets (`colab exec`) drop under long runs; `colab ssh` + `colab upload`/`download` is rock-solid.
 5. **Fast GPU pool failover:** Set `COLAB_CLI_ASSIGN_RETRIES=0` or pass comma-separated `--gpu G4,H100,A100,L4` to avoid 3-minute retry delays on saturated pools. Never pass `--high-mem` for `G4`, `H100`, or `L4` (single shape only).
 6. **Google Drive staging:** Download big weights (e.g. GLM-5.3-Flash 120–157 GB) on a cheap **CPU** VM (`0.08 CU/hr`) via `colab_runner.py stage-drive`, and always copy Drive → `/content/models/` local NVMe before starting `llama-server` (never `mmap` straight off Drive FUSE).
+7. **500B+ MoEs on single Colab VMs:** Clear `HF_XET_CACHE` between shards so 170–190 GB downloads don't exhaust `/content`, and pass `--load-mode mmap --no-repack` whenever CPU-offloaded MoE weights exceed physical RAM so `llama-server` doesn't OOM-kill during heap repacking.
 
 ## Repository Layout
 - [`colab_runner.py`](colab_runner.py) — On-demand launcher (`list`, `stage-drive`, `probe-hw`, `build-llama`, `up`, `bench`, `prompt`, `tunnel`, `status`, `down`)
-- [`models.json`](models.json) — Declarative presets for Inkling 2 Mini (`T4`, `L4`, `L4-coding`, `G4`, `vLLM`) & GLM-5.3-Flash (`G4` 3-bit / 4-bit)
+- [`models.json`](models.json) — Declarative presets for Inkling 2 Mini (`T4`, `L4`, `L4-coding`, `G4`, `vLLM`), Inkling 2 Small (`G4`/`H100`, `A100` mmap), & GLM-5.3-Flash (`G4` 3-bit / 4-bit)
 - [`hillclimb_l4.py`](hillclimb_l4.py) — Automated single-session interleaved `ctl → cand → ctl` hill-climb runner + 32K needle gate
 - [`inkling_oneshot.py`](inkling_oneshot.py) — Executable `colab run` shebang script
 - [`test_coding_agent.py`](test_coding_agent.py) — OpenAI `/v1/models` + codegen + tool-calling smoke test

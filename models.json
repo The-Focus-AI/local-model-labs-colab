@@ -191,6 +191,88 @@
       "vram_gb": 90,
       "ram_gb": 80,
       "est_cu_per_hr": 10.05
+    },
+    "inkling-2-small-g4": {
+      "description": "Inkling 2 Small (594B/17B active MoE) UD-IQ2_XXS + vision on G4 (96GB VRAM + 176GB RAM, 100% in-memory hybrid MoE)",
+      "engine": "llama-cpp",
+      "gpu": "G4,H100",
+      "high_mem": false,
+      "port": 8090,
+      "startup_timeout_s": 900,
+      "hf_repo": "unsloth/Inkling-2-Small-GGUF",
+      "files": [
+        "mmproj-F16.gguf",
+        "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00001-of-00005.gguf",
+        "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00002-of-00005.gguf",
+        "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00003-of-00005.gguf",
+        "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00004-of-00005.gguf",
+        "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00005-of-00005.gguf"
+      ],
+      "model_file": "UD-IQ2_XXS/Inkling-2-Small-UD-IQ2_XXS-00001-of-00005.gguf",
+      "mmproj_file": "mmproj-F16.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--n-cpu-moe", "26",
+        "--moe-cache-mib", "auto",
+        "--ctx-size", "32768",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0",
+        "--chat-template-kwargs", "{\"reasoning_effort\":\"high\"}"
+      ],
+      "disk_gb": 192,
+      "vram_gb": 90,
+      "ram_gb": 110,
+      "est_cu_per_hr": 10.05
+    },
+    "inkling-2-small-a100-mmap": {
+      "description": "Inkling 2 Small (594B/17B active MoE) UD-IQ1_S + vision on standard A100 40GB via mmap+no-repack spillover (~0.7-1.3 tok/s)",
+      "engine": "llama-cpp",
+      "gpu": "A100",
+      "high_mem": false,
+      "port": 8090,
+      "startup_timeout_s": 900,
+      "hf_repo": "unsloth/Inkling-2-Small-GGUF",
+      "files": [
+        "mmproj-F16.gguf",
+        "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00001-of-00005.gguf",
+        "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00002-of-00005.gguf",
+        "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00003-of-00005.gguf",
+        "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00004-of-00005.gguf",
+        "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00005-of-00005.gguf"
+      ],
+      "model_file": "UD-IQ1_S/Inkling-2-Small-UD-IQ1_S-00001-of-00005.gguf",
+      "mmproj_file": "mmproj-F16.gguf",
+      "extra_args": [
+        "--load-mode", "mmap",
+        "--no-repack",
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "-t", "12",
+        "-tb", "12",
+        "--n-gpu-layers", "99",
+        "--n-cpu-moe", "43",
+        "--moe-cache-mib", "4096",
+        "--ctx-size", "16384",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "1.0",
+        "--top-k", "0",
+        "--min-p", "0.0",
+        "--chat-template-kwargs", "{\"reasoning_effort\":\"low\"}"
+      ],
+      "disk_gb": 173,
+      "vram_gb": 34,
+      "ram_gb": 80,
+      "est_cu_per_hr": 5.36
     }
   }
 }
