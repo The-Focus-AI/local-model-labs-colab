@@ -14,6 +14,19 @@ Hardware probed live (`results/inkling-l4/hw_probe.json`): **NVIDIA L4 (`sm89`)*
 
 Full experiment ledger & negative results: [`results/inkling-opt-l4/PLAN.md`](results/inkling-opt-l4/PLAN.md) · [`results/inkling-opt-l4/ledger.jsonl`](results/inkling-opt-l4/ledger.jsonl) · [`THEORY.md`](THEORY.md).
 
+### Qwen4-35B-A3B (35B / 3B Active MoE + Engram + MTP) on Colab
+
+Measured live (`results/qwen4-t4/benchmark.json`) with Unsloth `b12966-mix-e49c75f` (`--spec-type draft-mtp --spec-draft-n-max 2 --lazy-mode on -ot per_layer_token_embd=CPU`) on **Tesla T4 (`sm75`, 15 GiB VRAM + 12 GiB RAM, `1.15 CU/hr`)**:
+
+| Workload (`qwen4-35b-t4`, `UD-IQ2_XS`, 32K Q8_0 KV) | Decode Speed | Prefill Speed | MTP Draft Accept | VRAM / Heap RSS |
+| :--- | :--- | :--- | :--- | :--- |
+| Non-thinking codegen (`300` tok) | **`40.21 tok/s`** | `27.5 tok/s` (45 tok) | `174 / 248` (`70.2%`) | `12.84 GiB` / `1.6 GiB` |
+| Thinking mode (`reasoning_effort="low"`, `512` tok) | **`37.30 tok/s`** | `95.2 tok/s` (44 tok) | `272 / 475` (`57.3%`) | `12.84 GiB` / `1.6 GiB` |
+| Coding-agent tool calling (`read_file`) | **`42.18 tok/s`** | `121.3 tok/s` (189 tok) | `22 / 30` (`73.3%`) | `12.84 GiB` / `1.6 GiB` |
+| 8K cold prefill (`7,955` prompt tok + `48` gen tok) | **`34.87 tok/s`** | **`638.39 tok/s`** | `26 / 40` (`65.0%`) | `12.84 GiB` / `1.6 GiB` |
+
+Higher-VRAM presets configured with upward failover: **`qwen4-35b-l4`** (`UD-IQ4_XS` + vision on `L4`, `2.33 CU/hr`) and **`qwen4-35b-a100`** (`UD-Q4_K_XL` + vision + 128K ctx on `A100`, `5.36 CU/hr`).
+
 ### Inkling 2 Small (594B / 17B Active MoE) on Colab
 - **`inkling-2-small-g4` (`G4,H100`, 100% in-memory):** Runs `unsloth/Inkling-2-Small-GGUF` `UD-IQ2_XXS` (`177.5 GiB`) + vision projector across `G4` (`96 GiB VRAM + 176 GiB RAM`) or `H100` (`80 GiB VRAM + 167 GiB RAM`) with `--n-gpu-layers 99 --n-cpu-moe 26 --moe-cache-mib auto` and zero SSD paging.
 - **`inkling-2-small-a100-mmap` (`A100` 40GB spillover fallback, measured live):** Runs `UD-IQ1_S` (`160.5 GiB` staged in `7m 44s` at `~370 MB/s`) on standard `A100-SXM4-40GB` (`40 GiB VRAM + 83 GiB RAM + 236 GiB SSD`) via `--load-mode mmap --no-repack --n-cpu-moe 43 --moe-cache-mib 4096` (`32.9 GiB` VRAM, `3.3 GiB` heap RSS, `79 GiB` page cache, `0.71 tok/s` sustained / `1.26 tok/s` peak decode).
@@ -70,7 +83,7 @@ chmod +x inkling_oneshot.py
 
 ## Repository Layout
 - [`colab_runner.py`](colab_runner.py) — On-demand launcher (`list`, `stage-drive`, `probe-hw`, `build-llama`, `up`, `bench`, `prompt`, `tunnel`, `status`, `down`)
-- [`models.json`](models.json) — Declarative presets for Inkling 2 Mini (`T4`, `L4`, `L4-coding`, `G4`, `vLLM`), Inkling 2 Small (`G4`/`H100`, `A100` mmap), & GLM-5.3-Flash (`G4` 3-bit / 4-bit)
+- [`models.json`](models.json) — Declarative presets for Qwen4-35B-A3B (`T4`, `L4`, `A100`), Inkling 2 Mini (`T4`, `L4`, `L4-coding`, `G4`, `vLLM`), Inkling 2 Small (`G4`/`H100`, `A100` mmap), & GLM-5.3-Flash (`G4` 3-bit / 4-bit)
 - [`hillclimb_l4.py`](hillclimb_l4.py) — Automated single-session interleaved `ctl → cand → ctl` hill-climb runner + 32K needle gate
 - [`inkling_oneshot.py`](inkling_oneshot.py) — Executable `colab run` shebang script
 - [`test_coding_agent.py`](test_coding_agent.py) — OpenAI `/v1/models` + codegen + tool-calling smoke test

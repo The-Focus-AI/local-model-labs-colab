@@ -1,0 +1,65 @@
+{
+  "preset": "qwen4-35b-t4",
+  "hardware": {
+    "gpu": "Tesla T4 (sm75)",
+    "vram_total_mib": 15360,
+    "vram_used_mib": 13151,
+    "ram_total_gib": 12,
+    "ram_rss_gib": 1.6,
+    "ram_page_cache_gib": 11.0,
+    "cu_per_hr": 1.15
+  },
+  "llama_cpp_build": "b12966-mix-e49c75f (1.1.0-dev, commit 8c5da94e7)",
+  "quant": "unsloth/Qwen4-35B-A3B-GGUF (UD-IQ2_XS + IQ4_NL Engram + MTP depth 2)",
+  "load_time_s": 82.1,
+  "runs": {
+    "non_thinking_code": {
+      "wall_s": 9.137,
+      "prompt_tokens": 45,
+      "completion_tokens": 300,
+      "prompt_per_second": 27.54,
+      "predicted_per_second": 40.21,
+      "draft_n": 248,
+      "draft_n_accepted": 174,
+      "draft_accept_rate": 0.7016
+    },
+    "thinking_code_low": {
+      "wall_s": 14.206,
+      "prompt_tokens": 44,
+      "completion_tokens": 512,
+      "prompt_per_second": 95.15,
+      "predicted_per_second": 37.3,
+      "draft_n": 475,
+      "draft_n_accepted": 272,
+      "draft_accept_rate": 0.5726
+    },
+    "tool_calling": {
+      "wall_s": 2.484,
+      "finish_reason": "tool_calls",
+      "tool_calls": [
+        {
+          "type": "function",
+          "function": {
+            "name": "read_file",
+            "arguments": "{\"path\":\"src/app.py\"}"
+          }
+        }
+      ],
+      "prompt_per_second": 121.29,
+      "predicted_per_second": 42.18,
+      "draft_n": 30,
+      "draft_n_accepted": 22,
+      "draft_accept_rate": 0.7333
+    },
+    "prefill_8k": {
+      "wall_s": 13.863,
+      "prompt_tokens": 7955,
+      "completion_tokens": 48,
+      "prompt_per_second": 638.39,
+      "predicted_per_second": 34.87,
+      "draft_n": 40,
+      "draft_n_accepted": 26,
+      "draft_accept_rate": 0.65
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "llama_cpp_release_url": "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/app-b12649-mix-c7059d6-linux-x64-cuda13-portable.tar.gz",
+  "llama_cpp_release_url": "https://github.com/unslothai/llama.cpp/releases/download/b12966-mix-e49c75f/app-b12966-mix-e49c75f-linux-x64-cuda13-portable.tar.gz",
   "presets": {
     "inkling-2-mini-l4": {
       "description": "Inkling 2 Mini UD-Q4_K_XL + vision on L4 24GB (hill-climbed: 39.2 tok/s, 893 tok/s 16K prefill, 18.6 GiB, 32K F16 KV)",
@@ -272,6 +272,122 @@
       "disk_gb": 173,
       "vram_gb": 34,
       "ram_gb": 80,
+      "est_cu_per_hr": 5.36
+    },
+    "qwen4-35b-t4": {
+      "description": "Qwen4-35B-A3B (35B/3B active MoE + Engram + MTP) UD-IQ2_XS on T4 16GB (measured: 40.2 tok/s code, 638 tok/s 8K prefill, 12.8 GiB VRAM)",
+      "engine": "llama-cpp",
+      "gpu": "T4",
+      "high_mem": false,
+      "port": 8090,
+      "startup_timeout_s": 300,
+      "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+        "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00002-of-00002.gguf"
+      ],
+      "model_file": "UD-IQ2_XS/Qwen4-35B-A3B-UD-IQ2_XS-00001-of-00002.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--load-mode", "mmap",
+        "--no-repack",
+        "--lazy-mode", "on",
+        "-ot", "per_layer_token_embd=CPU",
+        "--spec-type", "draft-mtp",
+        "--spec-draft-n-max", "2",
+        "--ctx-size", "32768",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "0.95",
+        "--top-k", "20",
+        "--min-p", "0.01",
+        "--presence-penalty", "1.5"
+      ],
+      "disk_gb": 25,
+      "vram_gb": 13,
+      "ram_gb": 11,
+      "est_cu_per_hr": 1.15
+    },
+    "qwen4-35b-l4": {
+      "description": "Qwen4-35B-A3B (35B/3B active MoE + Engram + MTP + vision) UD-IQ4_XS on L4 24GB (32K ctx)",
+      "engine": "llama-cpp",
+      "gpu": "L4,A100,G4",
+      "high_mem": false,
+      "port": 8090,
+      "startup_timeout_s": 300,
+      "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "mmproj-BF16.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ],
+      "model_file": "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      "mmproj_file": "mmproj-BF16.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--load-mode", "mmap",
+        "--no-repack",
+        "--lazy-mode", "on",
+        "-ot", "per_layer_token_embd=CPU",
+        "--spec-type", "draft-mtp",
+        "--spec-draft-n-max", "2",
+        "--ctx-size", "32768",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "0.95",
+        "--top-k", "20",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 33,
+      "vram_gb": 21,
+      "ram_gb": 14,
+      "est_cu_per_hr": 2.33
+    },
+    "qwen4-35b-a100": {
+      "description": "Qwen4-35B-A3B (35B/3B active MoE + Engram + MTP + vision) UD-Q4_K_XL on A100 40GB (128K ctx)",
+      "engine": "llama-cpp",
+      "gpu": "A100,G4,H100",
+      "high_mem": false,
+      "port": 8090,
+      "startup_timeout_s": 300,
+      "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "files": [
+        "mmproj-BF16.gguf",
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf"
+      ],
+      "model_file": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "mmproj_file": "mmproj-BF16.gguf",
+      "extra_args": [
+        "--jinja",
+        "--parallel", "1",
+        "-fa", "on",
+        "--n-gpu-layers", "99",
+        "--load-mode", "mmap",
+        "--no-repack",
+        "--lazy-mode", "on",
+        "-ot", "per_layer_token_embd=CPU",
+        "--spec-type", "draft-mtp",
+        "--spec-draft-n-max", "2",
+        "--ctx-size", "131072",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "--temp", "1.0",
+        "--top-p", "0.95",
+        "--top-k", "20",
+        "--min-p", "0.0"
+      ],
+      "disk_gb": 38,
+      "vram_gb": 28,
+      "ram_gb": 16,
       "est_cu_per_hr": 5.36
     }
   }
