@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="626" viewBox="0 0 920 626" role="img" aria-label="Inkling 2 Mini on Colab L4: Single-Session Hill-Climb (12 Interleaved Runs)">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .label { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+  .meta { font-size: 10.5px; fill: #64748b; }
+  .val { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+  .axis { font-size: 11px; fill: #64748b; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .hdr { font-size: 11px; font-weight: 700; fill: #334155; text-anchor: middle; }
+  .badge { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="625" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">Inkling 2 Mini on Colab L4: Single-Session Hill-Climb (12 Interleaved Runs)</text>
+<text x="28" y="54" class="sub">6-rep median c1 decode (dot/bar) + min–max whiskers. Disabling DSpark + F16 KV + Flash-Attn gained +11.5% speed, -0.87 GiB VRAM, and 12x tighter variance.</text>
+<rect x="28" y="68" width="12" height="10" rx="2" fill="#64748b"/>
+<text x="45" y="77" class="meta">Interleaved control (ctl)</text>
+<rect x="213" y="68" width="12" height="10" rx="2" fill="#16a34a"/>
+<text x="230" y="77" class="meta">Accepted / Winner</text>
+<rect x="361" y="68" width="12" height="10" rx="2" fill="#f59e0b"/>
+<text x="378" y="77" class="meta">Rejected (prefill/VRAM)</text>
+<rect x="546" y="68" width="12" height="10" rx="2" fill="#dc2626"/>
+<text x="563" y="77" class="meta">CUDA OOM</text>
+<line x1="250.0" y1="90" x2="250.0" y2="576" class="grid"/>
+<text x="250.0" y="594" text-anchor="middle" class="axis">30</text>
+<line x1="306.9" y1="90" x2="306.9" y2="576" class="grid"/>
+<text x="306.9" y="594" text-anchor="middle" class="axis">32</text>
+<line x1="363.8" y1="90" x2="363.8" y2="576" class="grid"/>
+<text x="363.8" y="594" text-anchor="middle" class="axis">34</text>
+<line x1="420.7" y1="90" x2="420.7" y2="576" class="grid"/>
+<text x="420.7" y="594" text-anchor="middle" class="axis">36</text>
+<line x1="477.6" y1="90" x2="477.6" y2="576" class="grid"/>
+<text x="477.6" y="594" text-anchor="middle" class="axis">38</text>
+<line x1="534.4" y1="90" x2="534.4" y2="576" class="grid"/>
+<text x="534.4" y="594" text-anchor="middle" class="axis">40</text>
+<line x1="591.3" y1="90" x2="591.3" y2="576" class="grid"/>
+<text x="591.3" y="594" text-anchor="middle" class="axis">42</text>
+<line x1="648.2" y1="90" x2="648.2" y2="576" class="grid"/>
+<text x="648.2" y="594" text-anchor="middle" class="axis">44</text>
+<line x1="705.1" y1="90" x2="705.1" y2="576" class="grid"/>
+<text x="705.1" y="594" text-anchor="middle" class="axis">46</text>
+<line x1="762.0" y1="90" x2="762.0" y2="576" class="grid"/>
+<text x="762.0" y="594" text-anchor="middle" class="axis">48</text>
+<text x="506.0" y="614" text-anchor="middle" class="axis">c1 Decode Speed (tok/s, zoom 30–48)</text>
+<text x="238" y="114" text-anchor="end" class="label">ctl-base-1</text>
+<text x="238" y="127" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=off · ctx=32K</text>
+<rect x="250" y="105" width="139.1" height="16" rx="3" fill="#64748b" opacity="0.88"/>
+<line x1="322.8" y1="113" x2="600.7" y2="113" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="322.8" y1="109" x2="322.8" y2="117" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="600.7" y1="109" x2="600.7" y2="117" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="389.1" cy="113" r="3.5" fill="#0f172a"/>
+<text x="608.7" y="117" class="val">34.89 tok/s · 19.44 GiB</text>
+<text x="238" y="154" text-anchor="end" class="label">cand-fa-ub2048</text>
+<text x="238" y="167" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=on · ctx=32K</text>
+<rect x="258" y="144" width="250" height="20" rx="5" fill="#fee2e2"/>
+<text x="383" y="154" class="badge" fill="#991b1b">CUDA OOM (MTP buffer 3.15 GiB &gt; 22.0 GiB L4)</text>
+<text x="238" y="194" text-anchor="end" class="label">ctl-base-2</text>
+<text x="238" y="207" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=off · ctx=32K</text>
+<rect x="250" y="185" width="147.9" height="16" rx="3" fill="#64748b" opacity="0.88"/>
+<line x1="315.4" y1="193" x2="526.2" y2="193" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="315.4" y1="189" x2="315.4" y2="197" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="526.2" y1="189" x2="526.2" y2="197" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="397.9" cy="193" r="3.5" fill="#0f172a"/>
+<text x="534.2" y="197" class="val">35.20 tok/s · 19.44 GiB</text>
+<text x="238" y="234" text-anchor="end" class="label">cand-f16kv</text>
+<text x="238" y="247" text-anchor="end" class="meta">f16 · dspark=2 · fa=on · ctx=32K</text>
+<rect x="258" y="224" width="250" height="20" rx="5" fill="#fee2e2"/>
+<text x="383" y="234" class="badge" fill="#991b1b">CUDA OOM (MTP buffer 3.15 GiB &gt; 22.0 GiB L4)</text>
+<text x="238" y="274" text-anchor="end" class="label">cand-fa-only</text>
+<text x="238" y="287" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=on · ctx=32K</text>
+<rect x="250" y="265" width="178.9" height="16" rx="3" fill="#22c55e" opacity="0.88"/>
+<line x1="301.2" y1="273" x2="658.7" y2="273" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="301.2" y1="269" x2="301.2" y2="277" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="658.7" y1="269" x2="658.7" y2="277" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="428.9" cy="273" r="3.5" fill="#0f172a"/>
+<text x="666.7" y="277" class="val">36.29 tok/s · 19.47 GiB</text>
+<text x="238" y="314" text-anchor="end" class="label">cand-ub1024</text>
+<text x="238" y="327" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=on · ctx=32K</text>
+<rect x="250" y="305" width="157.6" height="16" rx="3" fill="#f59e0b" opacity="0.88"/>
+<line x1="302.6" y1="313" x2="642.5" y2="313" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="302.6" y1="309" x2="302.6" y2="317" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="642.5" y1="309" x2="642.5" y2="317" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="407.6" cy="313" r="3.5" fill="#0f172a"/>
+<text x="650.5" y="317" class="val">35.54 tok/s · 20.75 GiB</text>
+<text x="238" y="354" text-anchor="end" class="label">cand-f16kv-clean</text>
+<text x="238" y="367" text-anchor="end" class="meta">f16 · dspark=2 · fa=off · ctx=32K</text>
+<rect x="250" y="345" width="226.7" height="16" rx="3" fill="#22c55e" opacity="0.88"/>
+<line x1="328.8" y1="353" x2="699.4" y2="353" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="328.8" y1="349" x2="328.8" y2="357" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="699.4" y1="349" x2="699.4" y2="357" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="476.7" cy="353" r="3.5" fill="#0f172a"/>
+<text x="707.4" y="357" class="val">37.97 tok/s · 20.04 GiB</text>
+<text x="238" y="394" text-anchor="end" class="label">cand-dspark-off</text>
+<text x="238" y="407" text-anchor="end" class="meta">q8_0 · dspark=0 · fa=off · ctx=32K</text>
+<rect x="250" y="385" width="255.1" height="16" rx="3" fill="#16a34a" opacity="0.88"/>
+<line x1="494.1" y1="393" x2="508.6" y2="393" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="494.1" y1="389" x2="494.1" y2="397" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="508.6" y1="389" x2="508.6" y2="397" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="505.1" cy="393" r="3.5" fill="#0f172a"/>
+<text x="516.6" y="397" class="val">38.97 tok/s · 17.99 GiB</text>
+<rect x="20" y="416" width="880" height="36" rx="4" fill="#f0fdf4"/>
+<text x="238" y="434" text-anchor="end" class="label">cand-nodspark-f16kv</text>
+<text x="238" y="447" text-anchor="end" class="meta">f16 · dspark=0 · fa=on · ctx=32K</text>
+<rect x="250" y="425" width="262.8" height="16" rx="3" fill="#15803d" opacity="0.88"/>
+<line x1="503.2" y1="433" x2="517.7" y2="433" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="503.2" y1="429" x2="503.2" y2="437" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="517.7" y1="429" x2="517.7" y2="437" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="512.8" cy="433" r="3.5" fill="#0f172a"/>
+<text x="525.7" y="437" class="val">39.24 tok/s · 18.57 GiB ★</text>
+<text x="238" y="474" text-anchor="end" class="label">cand-nodspark-f16kv-ub2048</text>
+<text x="238" y="487" text-anchor="end" class="meta">f16 · dspark=0 · fa=on · ctx=32K</text>
+<rect x="250" y="465" width="264.0" height="16" rx="3" fill="#f59e0b" opacity="0.88"/>
+<line x1="506.0" y1="473" x2="516.0" y2="473" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="506.0" y1="469" x2="506.0" y2="477" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="516.0" y1="469" x2="516.0" y2="477" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="514.0" cy="473" r="3.5" fill="#0f172a"/>
+<text x="524.0" y="477" class="val">39.28 tok/s · 20.22 GiB</text>
+<rect x="20" y="496" width="880" height="36" rx="4" fill="#f0fdf4"/>
+<text x="238" y="514" text-anchor="end" class="label">cand-coding-64k-f16</text>
+<text x="238" y="527" text-anchor="end" class="meta">f16 · dspark=0 · fa=on · ctx=64K</text>
+<rect x="250" y="505" width="260.3" height="16" rx="3" fill="#15803d" opacity="0.88"/>
+<line x1="502.6" y1="513" x2="514.0" y2="513" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="502.6" y1="509" x2="502.6" y2="517" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="514.0" y1="509" x2="514.0" y2="517" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="510.3" cy="513" r="3.5" fill="#0f172a"/>
+<text x="522.0" y="517" class="val">39.15 tok/s · 18.90 GiB ★</text>
+<text x="238" y="554" text-anchor="end" class="label">ctl-base-3</text>
+<text x="238" y="567" text-anchor="end" class="meta">q8_0 · dspark=2 · fa=off · ctx=32K</text>
+<rect x="250" y="545" width="155.3" height="16" rx="3" fill="#64748b" opacity="0.88"/>
+<line x1="300.9" y1="553" x2="566.0" y2="553" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="300.9" y1="549" x2="300.9" y2="557" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="566.0" y1="549" x2="566.0" y2="557" stroke="#0f172a" stroke-width="1.6"/>
+<circle cx="405.3" cy="553" r="3.5" fill="#0f172a"/>
+<text x="574.0" y="557" class="val">35.46 tok/s · 19.47 GiB</text>
+</svg>

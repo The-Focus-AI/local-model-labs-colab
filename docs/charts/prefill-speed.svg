@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360" role="img" aria-label="Prompt Prefill Throughput: Cold 4K–8K vs. 16K Prompts (tok/s)">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .label { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+  .meta { font-size: 10.5px; fill: #64748b; }
+  .val { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+  .axis { font-size: 11px; fill: #64748b; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .hdr { font-size: 11px; font-weight: 700; fill: #334155; text-anchor: middle; }
+  .badge { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="359" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">Prompt Prefill Throughput: Cold 4K–8K vs. 16K Prompts (tok/s)</text>
+<text x="28" y="54" class="sub">Higher is better. Measured with unique non-cached prompts. Flash Attention (-fa on) + F16 KV lifted L4 16K prefill to 893 tok/s.</text>
+<rect x="655" y="68" width="12" height="10" rx="2" fill="#0284c7"/>
+<text x="672" y="77" class="meta">4K / 8K prompt</text>
+<rect x="773" y="68" width="12" height="10" rx="2" fill="#7dd3fc"/>
+<text x="790" y="77" class="meta">16K prompt</text>
+<line x1="258.0" y1="86" x2="258.0" y2="308" class="grid"/>
+<text x="258.0" y="326" text-anchor="middle" class="axis">0</text>
+<line x1="374.4" y1="86" x2="374.4" y2="308" class="grid"/>
+<text x="374.4" y="326" text-anchor="middle" class="axis">200</text>
+<line x1="490.8" y1="86" x2="490.8" y2="308" class="grid"/>
+<text x="490.8" y="326" text-anchor="middle" class="axis">400</text>
+<line x1="607.2" y1="86" x2="607.2" y2="308" class="grid"/>
+<text x="607.2" y="326" text-anchor="middle" class="axis">600</text>
+<line x1="723.6" y1="86" x2="723.6" y2="308" class="grid"/>
+<text x="723.6" y="326" text-anchor="middle" class="axis">800</text>
+<line x1="840.0" y1="86" x2="840.0" y2="308" class="grid"/>
+<text x="840.0" y="326" text-anchor="middle" class="axis">1000</text>
+<text x="549.0" y="348" text-anchor="middle" class="axis">Prefill speed (tok/s)</text>
+<text x="246" y="108" text-anchor="end" class="label">inkling-2-mini-l4</text>
+<text x="246" y="124" text-anchor="end" class="meta">llama.cpp b12649 (L4 · F16 KV)</text>
+<rect x="258" y="97" width="531.8" height="15" rx="3" fill="#0284c7"/>
+<text x="795.8" y="108" class="val">914 (4K)</text>
+<rect x="258" y="116" width="519.8" height="13" rx="3" fill="#7dd3fc"/>
+<text x="783.8" y="126" class="meta">893 (16K)</text>
+<text x="246" y="162" text-anchor="end" class="label">inkling-2-mini-l4-coding</text>
+<text x="246" y="178" text-anchor="end" class="meta">llama.cpp b12649 (L4 · 64K F16)</text>
+<rect x="258" y="151" width="530.3" height="15" rx="3" fill="#0284c7"/>
+<text x="794.3" y="162" class="val">911 (4K)</text>
+<rect x="258" y="170" width="518.3" height="13" rx="3" fill="#7dd3fc"/>
+<text x="782.3" y="180" class="meta">890 (16K)</text>
+<text x="246" y="216" text-anchor="end" class="label">inkling-2-mini-l4-dspark-base</text>
+<text x="246" y="232" text-anchor="end" class="meta">llama.cpp b12649 (L4 · DSpark n=2)</text>
+<rect x="258" y="205" width="527.9" height="15" rx="3" fill="#0284c7"/>
+<text x="791.9" y="216" class="val">907 (4K)</text>
+<rect x="258" y="224" width="504.7" height="13" rx="3" fill="#7dd3fc"/>
+<text x="768.7" y="234" class="meta">867 (16K)</text>
+<text x="246" y="270" text-anchor="end" class="label">qwen4-35b-t4</text>
+<text x="246" y="286" text-anchor="end" class="meta">llama.cpp b12966 (T4 · MTP n=2)</text>
+<rect x="258" y="259" width="371.5" height="15" rx="3" fill="#0284c7"/>
+<text x="635.5" y="270" class="val">638 (8K)</text>
+</svg>

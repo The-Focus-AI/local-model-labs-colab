@@ -1,0 +1,34 @@
+{
+  "preset": "inkling-2-small-a100-mmap",
+  "hardware": {
+    "gpu": "NVIDIA A100-SXM4-40GB (sm80)",
+    "vram_total_mib": 40960,
+    "vram_used_mib": 33726,
+    "ram_total_gib": 83,
+    "ram_rss_gib": 3.3,
+    "ram_page_cache_gib": 79.0,
+    "disk_total_gib": 236,
+    "disk_used_gib": 162,
+    "cu_per_hr": 5.36
+  },
+  "llama_cpp_build": "b12649-mix-c7059d6 (1.0.0-dev, commit 189f431bf)",
+  "quant": "unsloth/Inkling-2-Small-GGUF (UD-IQ1_S 5 shards + mmproj-F16.gguf, 160.5 GiB)",
+  "stage_time_s": 464.3,
+  "load_time_s": 510.3,
+  "flags": "--load-mode mmap --no-repack --n-gpu-layers 99 --n-cpu-moe 43 --moe-cache-mib 4096 --ctx-size 16384 --cache-type-k q8_0 --cache-type-v q8_0",
+  "runs": {
+    "cold_chat": {
+      "prompt_tokens": 34,
+      "completion_tokens": 128,
+      "prompt_per_second": 0.34,
+      "predicted_per_second": 0.55
+    },
+    "warm_coding": {
+      "prompt_tokens": 54,
+      "completion_tokens": 220,
+      "prompt_per_second": 0.57,
+      "predicted_per_second": 0.71,
+      "peak_3s_predicted_per_second": 1.26
+    }
+  }
+}

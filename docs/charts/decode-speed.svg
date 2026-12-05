@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="426" viewBox="0 0 920 426" role="img" aria-label="Decode Speed Across Colab GPUs: Short vs. Long Context (tok/s)">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .label { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+  .meta { font-size: 10.5px; fill: #64748b; }
+  .val { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+  .axis { font-size: 11px; fill: #64748b; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .hdr { font-size: 11px; font-weight: 700; fill: #334155; text-anchor: middle; }
+  .badge { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="425" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">Decode Speed Across Colab GPUs: Short vs. Long Context (tok/s)</text>
+<text x="28" y="54" class="sub">Higher is better. Solid bar = short decode (c1); light bar = long-context decode; dashed tick = L4 4K no-draft bandwidth ceiling (58.3 tok/s).</text>
+<rect x="28" y="68" width="12" height="10" rx="2" fill="#0284c7"/>
+<text x="45" y="77" class="meta">T4 (1.15 CU/hr)</text>
+<rect x="176" y="68" width="12" height="10" rx="2" fill="#16a34a"/>
+<text x="193" y="77" class="meta">L4 (2.33 CU/hr)</text>
+<rect x="324" y="68" width="12" height="10" rx="2" fill="#9333ea"/>
+<text x="341" y="77" class="meta">A100 40GB (5.36 CU/hr)</text>
+<line x1="507" y1="67" x2="507" y2="79" stroke="#0f172a" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="514" y="77" class="meta">L4 4K ceiling (58.3)</text>
+<line x1="258.0" y1="88" x2="258.0" y2="374" class="grid"/>
+<text x="258.0" y="392" text-anchor="middle" class="axis">0</text>
+<line x1="345.2" y1="88" x2="345.2" y2="374" class="grid"/>
+<text x="345.2" y="392" text-anchor="middle" class="axis">10</text>
+<line x1="432.5" y1="88" x2="432.5" y2="374" class="grid"/>
+<text x="432.5" y="392" text-anchor="middle" class="axis">20</text>
+<line x1="519.7" y1="88" x2="519.7" y2="374" class="grid"/>
+<text x="519.7" y="392" text-anchor="middle" class="axis">30</text>
+<line x1="606.9" y1="88" x2="606.9" y2="374" class="grid"/>
+<text x="606.9" y="392" text-anchor="middle" class="axis">40</text>
+<line x1="694.2" y1="88" x2="694.2" y2="374" class="grid"/>
+<text x="694.2" y="392" text-anchor="middle" class="axis">50</text>
+<line x1="781.4" y1="88" x2="781.4" y2="374" class="grid"/>
+<text x="781.4" y="392" text-anchor="middle" class="axis">60</text>
+<text x="541.5" y="414" text-anchor="middle" class="axis">Tokens / second (tok/s)</text>
+<text x="246" y="110" text-anchor="end" class="label">qwen4-35b-t4</text>
+<text x="246" y="126" text-anchor="end" class="meta">llama.cpp b12966 (T4 · MTP n=2) · 1.15 CU/hr</text>
+<rect x="258" y="99" width="350.8" height="15" rx="3" fill="#0284c7"/>
+<text x="614.8" y="110" class="val">40.2 (code) / 37.3 (thinking low)</text>
+<rect x="258" y="118" width="304.2" height="13" rx="3" fill="#7dd3fc"/>
+<text x="568.2" y="128" class="meta">34.9 @ 8.0K (8K ctx)</text>
+<text x="246" y="166" text-anchor="end" class="label">inkling-2-mini-l4</text>
+<text x="246" y="182" text-anchor="end" class="meta">llama.cpp b12649 (L4 · F16 KV) · 2.33 CU/hr</text>
+<rect x="258" y="155" width="342.3" height="15" rx="3" fill="#16a34a"/>
+<text x="606.3" y="166" class="val">39.24</text>
+<rect x="258" y="174" width="302.4" height="13" rx="3" fill="#86efac"/>
+<text x="566.4" y="184" class="meta">34.7 @ 25.7K (3/3)</text>
+<line x1="763.8" y1="153" x2="763.8" y2="172" stroke="#0f172a" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="246" y="222" text-anchor="end" class="label">inkling-2-mini-l4-coding</text>
+<text x="246" y="238" text-anchor="end" class="meta">llama.cpp b12649 (L4 · 64K F16) · 2.33 CU/hr</text>
+<rect x="258" y="211" width="341.5" height="15" rx="3" fill="#16a34a"/>
+<text x="605.5" y="222" class="val">39.15</text>
+<rect x="258" y="230" width="302.4" height="13" rx="3" fill="#86efac"/>
+<text x="566.4" y="240" class="meta">34.7 @ 25.7K (3/3)</text>
+<line x1="763.8" y1="209" x2="763.8" y2="228" stroke="#0f172a" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="246" y="278" text-anchor="end" class="label">inkling-2-mini-l4-dspark-base</text>
+<text x="246" y="294" text-anchor="end" class="meta">llama.cpp b12649 (L4 · DSpark n=2) · 2.33 CU/hr</text>
+<rect x="258" y="267" width="307.1" height="15" rx="3" fill="#16a34a"/>
+<text x="571.1" y="278" class="val">35.20</text>
+<line x1="763.8" y1="265" x2="763.8" y2="284" stroke="#0f172a" stroke-width="2" stroke-dasharray="2,2"/>
+<text x="246" y="334" text-anchor="end" class="label">inkling-2-small-a100-mmap</text>
+<text x="246" y="350" text-anchor="end" class="meta">llama.cpp b12649 (A100 · 594B mmap) · 5.36 CU/hr</text>
+<rect x="258" y="323" width="6.2" height="15" rx="3" fill="#9333ea"/>
+<text x="270.2" y="334" class="val">0.71 avg (1.26 peak 3s · SSD spillover)</text>
+</svg>

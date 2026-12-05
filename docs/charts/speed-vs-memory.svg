@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-label="Decode Speed vs. Peak GPU VRAM &amp; Tier Ceiling">
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+  .sub { font-size: 12px; fill: #475569; }
+  .label { font-size: 12.5px; font-weight: 600; fill: #0f172a; }
+  .meta { font-size: 10.5px; fill: #64748b; }
+  .val { font-size: 11.5px; font-weight: 600; fill: #0f172a; }
+  .axis { font-size: 11px; fill: #64748b; }
+  .grid { stroke: #e2e8f0; stroke-width: 1; }
+  .hdr { font-size: 11px; font-weight: 700; fill: #334155; text-anchor: middle; }
+  .badge { font-size: 10px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0.5" y="0.5" width="919" height="439" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" class="title">Decode Speed vs. Peak GPU VRAM &amp; Tier Ceiling</text>
+<text x="28" y="54" class="sub">Top-left is ideal (higher tok/s, smaller VRAM, cheaper GPU). qwen4-35b-t4 delivers 35.0 tok/s per CU/hr inside T4's 15 GiB cap.</text>
+<circle cx="33" cy="74" r="5" fill="#0284c7"/>
+<text x="43" y="78" class="meta">T4 (15 GiB · 1.15 CU/hr)</text>
+<circle cx="228" cy="74" r="5" fill="#16a34a"/>
+<text x="238" y="78" class="meta">L4 (22 GiB · 2.33 CU/hr)</text>
+<circle cx="423" cy="74" r="5" fill="#9333ea"/>
+<text x="433" y="78" class="meta">A100 (40 GiB · 5.36 CU/hr)</text>
+<line x1="76" y1="378.0" x2="884" y2="378.0" class="grid"/>
+<text x="66" y="382.0" text-anchor="end" class="axis">0</text>
+<line x1="76" y1="321.2" x2="884" y2="321.2" class="grid"/>
+<text x="66" y="325.2" text-anchor="end" class="axis">10</text>
+<line x1="76" y1="264.4" x2="884" y2="264.4" class="grid"/>
+<text x="66" y="268.4" text-anchor="end" class="axis">20</text>
+<line x1="76" y1="207.6" x2="884" y2="207.6" class="grid"/>
+<text x="66" y="211.6" text-anchor="end" class="axis">30</text>
+<line x1="76" y1="150.8" x2="884" y2="150.8" class="grid"/>
+<text x="66" y="154.8" text-anchor="end" class="axis">40</text>
+<line x1="76" y1="94.0" x2="884" y2="94.0" class="grid"/>
+<text x="66" y="98.0" text-anchor="end" class="axis">50</text>
+<text x="20" y="236.0" transform="rotate(-90 20 236.0)" text-anchor="middle" class="axis">Short decode (tok/s)</text>
+<line x1="76.0" y1="94" x2="76.0" y2="378" class="grid"/>
+<text x="76.0" y="396" text-anchor="middle" class="axis">10 GiB</text>
+<line x1="177.0" y1="94" x2="177.0" y2="378" class="grid"/>
+<text x="177.0" y="396" text-anchor="middle" class="axis">14 GiB</text>
+<line x1="278.0" y1="94" x2="278.0" y2="378" class="grid"/>
+<text x="278.0" y="396" text-anchor="middle" class="axis">18 GiB</text>
+<line x1="379.0" y1="94" x2="379.0" y2="378" class="grid"/>
+<text x="379.0" y="396" text-anchor="middle" class="axis">22 GiB</text>
+<line x1="480.0" y1="94" x2="480.0" y2="378" class="grid"/>
+<text x="480.0" y="396" text-anchor="middle" class="axis">26 GiB</text>
+<line x1="581.0" y1="94" x2="581.0" y2="378" class="grid"/>
+<text x="581.0" y="396" text-anchor="middle" class="axis">30 GiB</text>
+<line x1="682.0" y1="94" x2="682.0" y2="378" class="grid"/>
+<text x="682.0" y="396" text-anchor="middle" class="axis">34 GiB</text>
+<line x1="783.0" y1="94" x2="783.0" y2="378" class="grid"/>
+<text x="783.0" y="396" text-anchor="middle" class="axis">38 GiB</text>
+<line x1="884.0" y1="94" x2="884.0" y2="378" class="grid"/>
+<text x="884.0" y="396" text-anchor="middle" class="axis">42 GiB</text>
+<text x="480.0" y="426" text-anchor="middle" class="axis">Peak GPU VRAM Footprint (GiB)</text>
+<line x1="202.2" y1="94" x2="202.2" y2="378" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.65"/>
+<text x="197.2" y="370.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#0284c7">T4 15 GiB</text>
+<line x1="379.8" y1="94" x2="379.8" y2="378" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.65"/>
+<text x="374.8" y="370.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#16a34a">L4 22.0 GiB</text>
+<line x1="833.5" y1="94" x2="833.5" y2="378" stroke="#9333ea" stroke-width="1.5" stroke-dasharray="5,4" opacity="0.65"/>
+<text x="828.5" y="370.0" text-anchor="end" font-size="10.5" font-weight="700" fill="#9333ea">A100 40 GiB</text>
+<line x1="147.7" y1="149.6" x2="137.2" y2="181.5" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="147.7" cy="149.6" r="7" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+<text x="133.7" y="207.6" text-anchor="start" class="label">qwen4-35b-t4</text>
+<text x="133.7" y="220.6" text-anchor="start" class="meta">40.2 tok/s · 12.8 GiB (35.0 tok/s per CU/hr)</text>
+<line x1="292.4" y1="155.1" x2="286.4" y2="137.5" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="292.4" cy="155.1" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="284.4" y="123.1" text-anchor="end" class="label">inkling-2-mini-l4</text>
+<text x="284.4" y="136.1" text-anchor="end" class="meta">39.2 tok/s · 18.6 GiB (16.8 tok/s per CU/hr)</text>
+<line x1="300.7" y1="155.6" x2="311.2" y2="147.9" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="300.7" cy="155.6" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="314.7" y="141.6" text-anchor="start" class="label">inkling-2-mini-l4-coding</text>
+<text x="314.7" y="154.6" text-anchor="start" class="meta">39.1 tok/s · 18.9 GiB (16.8 tok/s per CU/hr)</text>
+<line x1="314.4" y1="178.1" x2="324.9" y2="186.9" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="314.4" cy="178.1" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="328.4" y="194.1" text-anchor="start" class="label">inkling-2-mini-l4-dspark-base</text>
+<text x="328.4" y="207.1" text-anchor="start" class="meta">35.2 tok/s · 19.4 GiB (15.1 tok/s per CU/hr)</text>
+<line x1="655.2" y1="374.0" x2="644.7" y2="364.1" stroke="#cbd5e1" stroke-width="1.2"/>
+<circle cx="655.2" cy="374.0" r="7" fill="#9333ea" stroke="#ffffff" stroke-width="2"/>
+<text x="641.2" y="356.0" text-anchor="end" class="label">inkling-2-small-a100-mmap</text>
+<text x="641.2" y="369.0" text-anchor="end" class="meta">0.7 tok/s · 32.9 GiB (0.1 tok/s per CU/hr)</text>
+</svg>
